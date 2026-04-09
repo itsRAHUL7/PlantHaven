@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>PlantHaven | Premium Responsive Plant Shop</title>
+    <meta name="title" content="PlantHaven | Premium Responsive Plant Shop">
+    <meta name="description" content="Discover premium plants to make your life better. Create incredible plant designs for your offices and apartments.">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+    <!-- Remixicons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--==================== HEADER ====================-->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="ri-leaf-fill nav__logo-icon"></i> PlantHaven
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#products" class="nav__link">Products</a></li>
+                    <li class="nav__item"><a href="#orders" class="nav__link" id="orders-link">My Orders</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+
+                <!-- Close button -->
+                <div class="nav__close" id="nav-close">
+                    <i class="ri-close-line"></i>
+                </div>
+            </div>
+
+            <div class="nav__btns">
+                <!-- Theme change button -->
+                <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+                <!-- Cart count -->
+                <div class="nav__cart" id="cart-shop">
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span class="nav__cart-count" id="cart-count">0</span>
+                </div>
+
+                <!-- Toggle button -->
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class="ri-menu-4-line"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!--==================== MAIN ====================-->
+    <main class="main">
+        <!--==================== HOME ====================-->
+        <section class="home section" id="home">
+            <div class="home__container container grid">
+                <div class="home__img-wrapper reveal">
+                    <img src="assets/img/hero.png" alt="Premium Hero Plant" class="home__img">
+                </div>
+
+                <div class="home__data reveal">
+                    <h1 class="home__title">
+                        The Art of Living <br> with Plants
+                    </h1>
+                    <p class="home__description">
+                        Breathe better and live smarter. Elevate your space with premium floral designs curated for modern offices and minimal apartments.
+                    </p>
+                    <a href="#products" class="button button--flex">
+                        Explore Collection <i class="ri-arrow-right-down-line button__icon"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--==================== ABOUT ====================-->
+        <section class="about section" id="about">
+            <div class="about__container container grid">
+                <div class="about__data reveal">
+                    <h2 class="section__title about__title">
+                        Why PlantHaven <br> is the Choice?
+                    </h2>
+                    <p class="about__description">
+                        With over 4000+ verified botanical reviews, our experts curate each collection with precision, ensuring sustainable growth and stunning design.
+                    </p>
+                    <div class="about__details">
+                        <p class="about__details-description">
+                            <i class="ri-checkbox-circle-fill about__details-icon"></i> We always deliver on time.
+                        </p>
+                        <p class="about__details-description">
+                            <i class="ri-checkbox-circle-fill about__details-icon"></i> We provide 1-on-1 guides to protect your plants.
+                        </p>
+                        <p class="about__details-description">
+                            <i class="ri-checkbox-circle-fill about__details-icon"></i> 100% money back guarantee.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about__img-wrapper reveal">
+                    <img src="assets/img/about.png" alt="About PlantHaven" class="about__img">
+                </div>
+            </div>
+        </section>
+
+        <!--==================== PRODUCTS ====================-->
+        <section class="products section" id="products">
+            <h2 class="section__title reveal">
+                The Floral Select <br> Collection
+            </h2>
+            <p class="products__description reveal">
+                Explore our handpicked curation of premium flora, each selected for its architectural beauty and resilience for modern living.
+            </p>
+
+            <div class="products__filters reveal">
+                <button class="products__filter active-filter" data-filter="all">All</button>
+                <button class="products__filter" data-filter="floral">Best Sellers</button>
+                <button class="products__filter" data-filter="popular">New Arrivals</button>
+            </div>
+
+            <div class="products__container container grid" id="products-container">
+                <!-- Dynamic Products will be rendered here -->
+            </div>
+        </section>
+    </main>
+    
+    <!--==================== SHOPPING CART SIDEBAR ====================-->
+    <!-- This is the side menu that slides in when you click the cart icon -->
+    <div class="cart" id="cart">
+        <i class="ri-close-line cart__close" id="cart-close"></i>
+        <h2 class="cart__title-center">My Cart</h2>
+
+        <!-- The items added space -->
+        <div class="cart__container" id="cart-container">
+            <!-- JavaScript will put your plants here -->
+        </div>
+
+        <!-- Total Price section -->
+        <div class="cart__prices">
+            <span class="cart__prices-item" id="cart-items-count">0 items</span>
+            <span class="cart__prices-total" id="cart-total">₹0</span>
+        </div>
+        
+        <!-- Button to open Checkout -->
+        <button class="button cart__button" id="checkout-btn">Checkout Now</button>
+    </div>
+
+    <!--==================== CHECKOUT MODAL ====================-->
+    <!-- This is the popup for paying for your plants -->
+    <div class="checkout" id="checkout">
+        <div class="checkout__container">
+            <i class="ri-close-line checkout__close" id="checkout-close"></i>
+            <h2 class="section__title">Safe Checkout</h2>
+            
+            <div class="checkout__content">
+                <!-- Select how to pay -->
+                <div class="checkout__group">
+                    <label class="checkout__label">Payment Method</label>
+                    <div class="checkout__payments">
+                        <div class="checkout__payment active-payment" data-payment="upi">
+                            <i class="ri-qr-code-line"></i> UPI
+                        </div>
+                        <div class="checkout__payment" data-payment="card">
+                            <i class="ri-bank-card-line"></i> Card
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI inputs -->
+                <div class="checkout__details" id="upi-details">
+                    <p class="checkout__text">Pay using any UPI App (Google Pay, PhonePe, Paytm)</p>
+                    <input type="text" placeholder="yourname@upi" class="checkout__input">
+                </div>
+
+                <!-- Credit Card inputs (Hidden by default) -->
+                <div class="checkout__details" id="card-details" style="display: none;">
+                    <input type="text" placeholder="Card Number" class="checkout__input">
+                    <div class="checkout__input-group">
+                        <input type="text" placeholder="MM/YY" class="checkout__input">
+                        <input type="text" placeholder="CVV" class="checkout__input">
+                    </div>
+                </div>
+
+                <!-- Bill breakdown -->
+                <div class="checkout__summary">
+                    <div class="checkout__summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">₹0</span>
+                    </div>
+                    <div class="checkout__summary-row">
+                        <span>Delivery</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="checkout__summary-row total">
+                        <span>Total Pay</span>
+                        <span id="checkout-total">₹0</span>
+                    </div>
+                </div>
+
+                <button class="button checkout__button" id="place-order-btn">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!--==================== MY ORDERS SECTION ====================-->
+    <!-- Where you see your previously bought plants -->
+    <section class="orders section container" id="orders" style="display: none;">
+        <h2 class="section__title">My Orders</h2>
+        <div class="orders__container grid" id="orders-container">
+            <!-- JavaScript will put order cards here -->
+            <p class="orders__empty">You haven't placed any orders yet.</p>
+        </div>
+    </section>
+
+    <!--==================== FOOTER ====================-->
+    <footer class="footer section" id="contact">
+        <div class="footer__container container grid">
+            <div class="footer__content reveal">
+                <a href="#" class="footer__logo">
+                    <i class="ri-leaf-fill footer__logo-icon"></i> PlantHaven
+                </a>
+                <h3 class="footer__title">
+                    Join the Green <br> Community
+                </h3>
+                <div class="footer__subscribe">
+                    <input type="email" placeholder="Enter your email" class="footer__input">
+                    <button class="button button--flex">
+                        Subscribe <i class="ri-arrow-right-up-line button__icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer__content reveal">
+                <h3 class="footer__title">Our Studio</h3>
+                <ul class="footer__data">
+                    <li class="footer__information">Lucknow, India</li>
+                </ul>
+            </div>
+
+            <div class="footer__content reveal">
+                <h3 class="footer__title">Contact Us</h3>
+                <ul class="footer__data">
+                    <li class="footer__information">+91 88888 88888</li>
+                    <li class="footer__information">support@planthaven.com</li>
+                    <div class="footer__social">
+                        <a href="https://www.facebook.com/" class="footer__social-link" target="_blank"><i class="ri-facebook-fill"></i></a>
+                        <a href="https://www.instagram.com/" class="footer__social-link" target="_blank"><i class="ri-instagram-fill"></i></a>
+                        <a href="https://twitter.com/" class="footer__social-link" target="_blank"><i class="ri-twitter-x-fill"></i></a>
+                    </div>
+                </ul>
+            </div>
+        </div>
+
+        <p class="footer__copy reveal">&#169; 2024 PlantHaven. Crafting Green Spaces.</p>
+    </footer>
+
+    <!--==================== MAIN JS ====================-->
+    <script src="main.js"></script>
+</body>
+</html>
